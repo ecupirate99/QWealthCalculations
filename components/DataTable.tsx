@@ -35,43 +35,43 @@ const DataTable: React.FC<Props> = ({ data, darkMode }) => {
   };
 
   return (
-    <div className={`mt-8 rounded-2xl border shadow-sm overflow-hidden transition-colors ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100'}`}>
+    <div className={`mt-10 rounded-2xl border shadow-sm overflow-hidden transition-colors ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100'}`}>
       <div 
-        className={`p-5 flex justify-between items-center cursor-pointer transition-colors ${darkMode ? 'hover:bg-slate-800' : 'hover:bg-slate-50'}`}
+        className={`p-6 flex justify-between items-center cursor-pointer transition-colors ${darkMode ? 'hover:bg-slate-800' : 'hover:bg-slate-50'}`}
         onClick={() => setIsExpanded(!isExpanded)}
       >
-        <h3 className={`text-lg font-black ${darkMode ? 'text-white' : 'text-slate-800'}`}>Annual Progress Table</h3>
+        <h3 className={`text-lg md:text-xl font-black ${darkMode ? 'text-white' : 'text-slate-800'}`}>Annual Progress Table</h3>
         <div className="flex gap-4 items-center">
           <button 
             onClick={(e) => { e.stopPropagation(); exportCSV(); }}
-            className={`text-xs font-black px-3 py-1.5 rounded-lg transition-all ${darkMode ? 'bg-blue-900/30 text-blue-400 hover:bg-blue-900/50' : 'bg-blue-50 text-blue-600 hover:bg-blue-100'}`}
+            className={`text-xs font-black px-4 py-2 rounded-lg transition-all shadow-sm ${darkMode ? 'bg-blue-900/40 text-blue-300 hover:bg-blue-900/60' : 'bg-blue-50 text-blue-700 hover:bg-blue-100'}`}
           >
-            📥 CSV
+            📥 EXPORT
           </button>
-          <span className={`transition-transform duration-300 text-slate-400 ${isExpanded ? 'rotate-180' : ''}`}>▼</span>
+          <span className={`transition-transform duration-300 text-slate-400 text-lg ${isExpanded ? 'rotate-180' : ''}`}>▼</span>
         </div>
       </div>
 
       {isExpanded && (
         <div className="overflow-x-auto animate-in slide-in-from-top-4 duration-500">
-          <table className="w-full text-left text-sm border-t border-slate-100 dark:border-slate-800">
-            <thead className={`uppercase text-[10px] font-black tracking-widest ${darkMode ? 'bg-slate-800/50 text-slate-500' : 'bg-slate-50 text-slate-400'}`}>
+          <table className="w-full text-left text-sm md:text-base border-t border-slate-100 dark:border-slate-800">
+            <thead className={`uppercase text-[11px] md:text-xs font-black tracking-widest ${darkMode ? 'bg-slate-800/50 text-slate-500' : 'bg-slate-50 text-slate-400'}`}>
               <tr>
-                <th className="px-6 py-4">Year</th>
-                <th className="px-6 py-4 text-right">Contribution</th>
-                <th className="px-6 py-4 text-right">Interest Earned</th>
-                <th className="px-6 py-4 text-right">Balance</th>
-                <th className="px-6 py-4 text-right">Real Value</th>
+                <th className="px-6 py-5">Year</th>
+                <th className="px-6 py-5 text-right">Contrib.</th>
+                <th className="px-6 py-5 text-right">Interest</th>
+                <th className="px-6 py-5 text-right">Balance</th>
+                <th className="px-6 py-5 text-right">Real Val.</th>
               </tr>
             </thead>
             <tbody className={`divide-y ${darkMode ? 'divide-slate-800' : 'divide-slate-50'}`}>
               {data.map((row) => (
                 <tr key={row.year} className={`transition-colors ${darkMode ? 'hover:bg-blue-900/10' : 'hover:bg-blue-50/30'}`}>
-                  <td className={`px-6 py-4 font-black ${darkMode ? 'text-blue-400' : 'text-blue-600'}`}>Yr {row.year}</td>
-                  <td className={`px-6 py-4 text-right font-bold ${darkMode ? 'text-slate-300' : 'text-slate-600'}`}>{formatCurrency(row.annualContribution)}</td>
-                  <td className="px-6 py-4 text-right text-emerald-600 dark:text-emerald-400 font-black">{formatCurrency(row.interest)}</td>
-                  <td className={`px-6 py-4 text-right font-black text-lg ${darkMode ? 'text-white' : 'text-slate-900'}`}>{formatCurrency(row.balance)}</td>
-                  <td className={`px-6 py-4 text-right italic font-bold ${darkMode ? 'text-slate-600' : 'text-slate-400'}`}>{formatCurrency(row.inflationAdjusted)}</td>
+                  <td className={`px-6 py-5 font-black whitespace-nowrap ${darkMode ? 'text-blue-400' : 'text-blue-600'}`}>Yr {row.year}</td>
+                  <td className={`px-6 py-5 text-right font-bold whitespace-nowrap ${darkMode ? 'text-slate-300' : 'text-slate-600'}`}>{formatCurrency(row.annualContribution)}</td>
+                  <td className="px-6 py-5 text-right text-emerald-600 dark:text-emerald-400 font-black whitespace-nowrap">{formatCurrency(row.interest)}</td>
+                  <td className={`px-6 py-5 text-right font-black text-base md:text-lg whitespace-nowrap ${darkMode ? 'text-white' : 'text-slate-900'}`}>{formatCurrency(row.balance)}</td>
+                  <td className={`px-6 py-5 text-right italic font-bold whitespace-nowrap text-xs md:text-sm ${darkMode ? 'text-slate-600' : 'text-slate-400'}`}>{formatCurrency(row.inflationAdjusted)}</td>
                 </tr>
               ))}
             </tbody>

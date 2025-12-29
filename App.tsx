@@ -45,15 +45,15 @@ const App: React.FC = () => {
       {/* Header */}
       <header className={`border-b transition-colors duration-300 sticky top-0 z-30 ${darkMode ? 'bg-slate-900/80 border-slate-800' : 'bg-white/80 border-slate-100'} backdrop-blur-md`}>
         <div className="max-w-7xl mx-auto px-4 md:px-6 py-3 md:py-4 flex justify-between items-center">
-          <div className="flex items-center gap-2 md:gap-3">
-            <div className={`w-fit px-3 h-8 md:h-10 rounded-lg md:rounded-xl flex items-center justify-center text-white font-black text-sm md:text-base shadow-lg transition-all ${darkMode ? 'bg-blue-500 shadow-blue-900/40' : 'bg-blue-600 shadow-blue-200'}`}>
+          <div className="flex items-center gap-3">
+            <div className={`w-fit px-3 h-9 md:h-10 rounded-lg md:rounded-xl flex items-center justify-center text-white font-black text-sm md:text-base shadow-lg transition-all ${darkMode ? 'bg-blue-500 shadow-blue-900/40' : 'bg-blue-600 shadow-blue-200'}`}>
               Q-WC
             </div>
             <div>
               <h1 className={`text-sm md:text-lg font-black leading-tight transition-colors ${darkMode ? 'text-white' : 'text-slate-800'}`}>
                 Quintin's Wealth Calculations
               </h1>
-              <p className={`text-[8px] md:text-[10px] uppercase font-bold tracking-widest ${darkMode ? 'text-slate-500' : 'text-slate-400'}`}>
+              <p className={`text-[10px] md:text-xs uppercase font-bold tracking-widest ${darkMode ? 'text-slate-500' : 'text-slate-400'}`}>
                 Premium Finance Modeler
               </p>
             </div>
@@ -62,12 +62,12 @@ const App: React.FC = () => {
           <div className="flex gap-3 md:gap-4 items-center">
             <button 
               onClick={() => setDarkMode(!darkMode)}
-              className={`p-2 rounded-lg transition-all hover:scale-110 active:scale-95 ${darkMode ? 'bg-slate-800 text-yellow-400' : 'bg-slate-100 text-slate-600'}`}
+              className={`p-2.5 rounded-lg transition-all hover:scale-110 active:scale-95 ${darkMode ? 'bg-slate-800 text-yellow-400' : 'bg-slate-100 text-slate-600'}`}
               aria-label="Toggle Theme"
             >
               {darkMode ? '☀️' : '🌙'}
             </button>
-            <button className={`hidden sm:block text-[10px] md:text-xs font-bold px-4 py-2 rounded-lg transition-all shadow-sm ${darkMode ? 'bg-white text-slate-900 hover:bg-slate-200' : 'bg-slate-800 text-white hover:bg-slate-700'}`}>
+            <button className={`hidden sm:block text-xs font-bold px-4 py-2 rounded-lg transition-all shadow-sm ${darkMode ? 'bg-white text-slate-900 hover:bg-slate-200' : 'bg-slate-800 text-white hover:bg-slate-700'}`}>
               Save Scenario
             </button>
           </div>
@@ -84,7 +84,7 @@ const App: React.FC = () => {
             <div className="lg:hidden mb-2">
                <button 
                  onClick={() => setIsInputExpanded(!isInputExpanded)}
-                 className={`w-full border rounded-xl py-3 px-4 flex justify-between items-center text-sm font-bold shadow-sm transition-all ${darkMode ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-700'}`}
+                 className={`w-full border rounded-xl py-4 px-5 flex justify-between items-center text-sm font-bold shadow-sm transition-all ${darkMode ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-700'}`}
                >
                  <span className="flex items-center gap-2">⚙️ {isInputExpanded ? 'Hide' : 'Edit'} Parameters</span>
                  <span className={`transition-transform duration-300 ${isInputExpanded ? 'rotate-180' : ''}`}>▼</span>
@@ -124,9 +124,9 @@ const App: React.FC = () => {
       </div>
 
       {/* Footer */}
-      <footer className={`mt-20 border-t py-10 transition-colors ${darkMode ? 'border-slate-800 bg-slate-950' : 'border-slate-200 bg-slate-50'}`}>
+      <footer className={`mt-20 border-t py-12 transition-colors ${darkMode ? 'border-slate-800 bg-slate-950' : 'border-slate-200 bg-slate-50'}`}>
         <div className="max-w-7xl mx-auto px-6 text-center">
-          <p className={`${darkMode ? 'text-slate-600' : 'text-slate-400'} text-xs md:text-sm`}>
+          <p className={`${darkMode ? 'text-slate-500' : 'text-slate-500'} text-xs md:text-sm font-medium`}>
             Quintin's Wealth Calculations &copy; 2024. Designed for local financial modeling. No data leaves your device.
           </p>
         </div>
